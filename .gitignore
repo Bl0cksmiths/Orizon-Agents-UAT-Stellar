@@ -8,3 +8,5 @@ playwright/.cache/
 *.log
 .DS_Store
 .env.uat
+target/
+__pycache__/

@@ -3267,6 +3267,12 @@ dispute with a credit below the charge and cite that transaction.
 passing on 2026-10-02; the dispute record read live the same day. Evidence:
 `docs/uat/evidence/6.04-metrics-and-operators.md` §2.
 
+**Re-checked 2026-10-03 (story 6.10)** — still open, and m05 still reads
+met. The second dispute's refund (18:03 UTC on 2026-09-30) is also the whole
+0.01 of a 0.01 charge, so no refund on the chain is partial. `/demo`'s evidence
+table also calls the full refund a "Partial-credit refund". RV-02 judges
+`6.1-D3-b` partial and m05 not met. `docs/uat/evidence/6.10-link-review.md`.
+
 ---
 ## D-081 — Three faulty-run rating links quote "lower bound" values the chain does not carry
 
@@ -3306,7 +3312,7 @@ Evidence: `docs/uat/evidence/6.04-evidence-links.md` §4, §8.
 ## D-082 — The demo video is not recorded, so /demo has nothing to play
 
 - **Severity:** Major
-- **Status:** Open
+- **Status:** Resolved 2026-10-03 — published on /demo in two parts; what the video shows is D-094
 - **Affects:** OV-05 (story 6.04); SOW §6.3 m10, §6.2 D4-a
 
 **Steps to reproduce** — open `https://orizons.xyz/demo` with no wallet and no
@@ -3331,6 +3337,13 @@ manifest, and the `test.fail()` pin turns into an unexpected pass.
 `tests/public-artifacts.spec.ts`
 `OV-05 the demo video is published on /demo and its player is on the page`.
 Evidence: `docs/uat/evidence/6.04-public-artifacts.md`.
+
+**Resolved 2026-10-03 (story 6.10)** — `/demo` is published and plays two
+parts (189 s and 71 s). Verified by `tests/public-artifacts.spec.ts` "OV-05
+the demo video is published on /demo and its player is on the page" (marker
+removed) and "OV-05 /demo is public and published, with no unpublished
+notice". Whether those parts meet D4-a's "operator + buyer perspectives" is
+D-094.
 
 ---
 ## D-083 — The AttestationRegistry never extends a TTL: the seals and the registry archive on 2026-10-07
@@ -3527,6 +3540,11 @@ unfinished.
 `OV-05 the integration guide is published as validated, not as a draft`.
 Evidence: `docs/uat/evidence/6.04-public-artifacts.md`.
 
+**Re-checked 2026-10-03 (story 6.10)** — worse than filed. The guide still
+reads "Draft — not yet validated by a newcomer", and the index has dropped
+its "· draft" marker from `6.1-D4-b #1` and `m09 #1`, so the page no longer
+says so. `docs/uat/evidence/6.10-link-review.md`.
+
 ---
 ## D-089 — §6.2 D1-c and D4-c are marked present with no outside registration transaction hash
 
@@ -3595,6 +3613,11 @@ receipt the API can still serve.
 
 **Verified by** — the four routes read over HTTP on 2026-10-02, and pinned by `tests/sow-checklist.spec.ts` "OV-07 D3-c: …". Evidence:
 `docs/uat/evidence/6.04-onchain-verification.md` (OV-07).
+
+**Re-checked 2026-10-03 (story 6.10)** — may no longer hold. Rendered in
+Chromium, the D3-c link shows the receipt Settled, the closed window and the
+refunded dispute with both hashes; only `GET /api/tasks/<id>` still answers
+404. Re-test before closing. `docs/uat/evidence/6.10-link-review.md`.
 
 ---
 ## D-091 — The Ecosystem page never shows its figures: the adoption report takes over five minutes
@@ -3678,5 +3701,201 @@ consented ones.
 **Verified by** — `tests/evidence-index.spec.ts` "RV-04 no outside operator's
 agent id, wallet or hash appears on the page" (expected failure). Evidence:
 `docs/uat/evidence/6.10-evidence-reverification.md`.
+
+---
+## D-093 — The team's own demo registers an agent the index counts as an outside operator's
+
+- **Severity:** Major
+- **Status:** Open — needs the team to confirm who holds the wallet
+- **Affects:** RV-02 (story 6.10); 5.05 items `6.1-D1-c`, `6.1-D4-c`, `6.1-D4-a`, metrics `m01`, `m02`
+
+**Steps to reproduce** — watch part 1 of the demo linked at `6.1-D4-a #2`, and
+compare the agent it registers with the registration at `6.1-D1-c #5`.
+
+**Expected** — an agent the index counts as an outside operator's is
+registered by someone outside the team, and the team's demo does not show the
+team registering it.
+
+**Actual** — part 1 registers, from Freighter, an agent with the same display
+name, the same four skills and the same 0.033 XLM price as `6.1-D1-c #5`. The
+narrator calls Orizon "our platform", and the video sits on a personal
+channel under the name GitHub shows merging the team's pull requests. The
+wallet that signed that registration signed five of the 11 registrations the
+index counts as outside (`6.1-D1-c #2`–`#6`). If that wallet is the team's,
+m01 and m02 fall from 11 and 7 to 5 and 5 (with D-085), still above the
+target of 2.
+
+**What is not established** — who holds the wallet. This rests on the
+narration, the channel and the matching agent details, not on the chain.
+
+**Resolution path** — the team states whether the wallet is its own. If it
+is, add it to `app/data/team_wallets.json` and restate m01, m02 and the five
+links; if not, disclose why the team's demo registers an outside operator's
+agent.
+
+**Verified by** — `docs/uat/evidence/6.10-link-review.md` (`6.1-D4-a #2`,
+status judgements for `m01`, `m02`, finding P1). Not testable without
+identifiers this suite may not hold; manual.
+
+---
+## D-094 — The demo video is marked present, but no one video shows both an operator and a buyer
+
+- **Severity:** Major
+- **Status:** Open
+- **Affects:** RV-02 (story 6.10); 5.05 item `6.1-D4-a`; supersedes D-082's "not recorded"
+
+**Steps to reproduce** — open `https://orizons.xyz/demo` and the two YouTube
+links under `6.1-D4-a`; read each video's length, date and content.
+
+**Expected** — the SOW's D4 evidence, "a 3–5 minute demo video (operator +
+buyer perspectives)", before `6.1-D4-a` reads present.
+
+**Actual** — `/demo` plays two unlisted clips one after the other. Part 1,
+189 s (3 min 9 s), published 2026-10-02, shows the operator side: registering
+an agent. Part 2, 71 s, published 2026-07-24 ("Orizons Demo APAC Finalists
+(Buyers/Users)"), shows the buyer side on the July console, before SOW v4, so
+it shows none of the sprint's buyer features (escrow v2, on-chain reputation
+on the plan, disputes). Part 1 alone is inside 3–5 minutes, so m10's own
+wording ("3–5 min demo video published") is met; what is missing is one video
+of the current build showing both perspectives.
+
+**Correction** — the first version of this entry (2026-10-03) said neither
+part is 3–5 minutes on its own. That was wrong: part 1 is 189 s.
+
+**Resolution path** — publish one 3–5 minute video of the current build with
+both perspectives, or mark `6.1-D4-a` partial and say why.
+
+**Verified by** — `docs/uat/evidence/6.10-link-review.md` (`6.1-D4-a`, finding
+P2); running times read from YouTube by `tests/sow-checklist.spec.ts` "OV-07
+D4-a: …".
+
+---
+## D-095 — Counts on the index are undated, and wrong today
+
+- **Severity:** Minor
+- **Status:** Open
+- **Affects:** RV-01 (story 6.10); 5.05 items `6.1-D1-c #12`, `6.1-D4-c #12`, `6.1-D3-a #3`, the Disclosures line "Today they stand at 11, 7 and 0", and the page heading "As of September 30, 2026"
+
+**Steps to reproduce** — read those labels and the page heading on
+`https://orizons.xyz/evidence`; open each contract link on Stellar Expert.
+
+**Expected** — every count carries the date it was measured, and the page's
+"as of" date covers everything on it.
+
+**Actual** — on 2026-10-03:
+- the registry links say 25 registrations, 14 by the team and 11 by 7 outside
+  operators; the registry holds 579, 14 by the team and 565 from 560 outside
+  wallets;
+- the ReputationLedger link says 41 ratings and 1 dispute; it holds 49 and 2,
+  the second dispute rating at 18:03 UTC on 2026-09-30;
+- "Today they stand at 11, 7 and 0" in Disclosures says "today" with no date;
+- the page heads itself "As of September 30, 2026", while the outside links
+  were added on 2026-10-01 and `6.1-D4-a` and m10 rest on a video of
+  2026-10-02 and edits of 2026-10-03.
+
+**Resolution path** — date each count ("as of 2026-09-30 15:48 UTC"), and
+state the later edits next to the as-of date.
+
+**Verified by** — `docs/uat/evidence/6.10-link-review.md` (findings P3, P5).
+
+---
+## D-096 — The index says 3 seals were written on 2026-09-30; there were 5
+
+- **Severity:** Minor
+- **Status:** Open
+- **Affects:** RV-01 (story 6.10); 5.05 item `6.1-D4-d #11` and the `pre_sprint_activity` disclosure
+
+**Steps to reproduce** — read `6.1-D4-d #11` and the `pre_sprint_activity`
+text, then list the AttestationRegistry's `seal` calls on 2026-09-30 on
+Stellar Expert.
+
+**Expected** — the count the page states for its own date.
+
+**Actual** — five seals were written that day, all from team runs; the two not
+counted are at 17:47 and 17:48 UTC. The figure is wrong even for the page's
+as-of date.
+
+**Resolution path** — state 5, or say which 3 are meant and why.
+
+**Verified by** — `docs/uat/evidence/6.10-link-review.md` (finding P4).
+
+---
+## D-097 — The m03 removal line does not say who removed it, or that it was the one metric at 0
+
+- **Severity:** Minor
+- **Status:** Open
+- **Affects:** RV-03 (story 6.10); 5.05 `removed_metrics` m03 and its disclosure
+
+**Steps to reproduce** — read the m03 line under Disclosures on
+`https://orizons.xyz/evidence`, then `removed_metrics` in
+`content/evidence/index.json`.
+
+**Expected** — a reader can tell that the team removed one of its own targets,
+and which: m03, "workflows routed to external agents and settled", the only
+metric at 0, removed on the snapshot day.
+
+**Actual** — the index records "Removed from the sprint's requirements by the
+team lead", but the page renders only the date, in the passive voice.
+
+**Resolution path** — render the note as written, and say m03 stood at 0.
+Related to D-078.
+
+**Verified by** — `tests/evidence-reverify.spec.ts` RV-03 m03 removal test
+(expected failure).
+
+---
+## D-098 — Disclosures do not name every team wallet used in a run
+
+- **Severity:** Minor
+- **Status:** Open
+- **Affects:** RV-03 (story 6.10); 5.05 Disclosures
+
+**Steps to reproduce** — read the Disclosures section on
+`https://orizons.xyz/evidence`, and list the wallets that paid in the linked
+team runs.
+
+**Expected** — the Disclosures section names every team wallet used in a run.
+
+**Actual** — the buyer key of the first escrow v2 run, `GB4K6YRH…AYKK`
+(register role "x402 escrow spike key"), is named only in Notes and in the
+metric rows, not in Disclosures. Separately, the "Test runs are not
+deliverable evidence" text names a "QA drill key", `GA45I…EGZ2`, that is not
+in the team register (`app/data/team_wallets.json`).
+
+**Resolution path** — name every run wallet in Disclosures, and add the QA
+drill key to the team register.
+
+**Verified by** — `tests/evidence-reverify.spec.ts` RV-03 run wallets test
+(expected failure). The drill key's absence from the register is read from
+the register on 2026-10-03.
+
+---
+## D-099 — New-tab links on the public pages do not say they open a new tab
+
+- **Severity:** Minor
+- **Status:** Open
+- **Affects:** PP-01 (story 6.11); 5.03, 5.04, 5.06 — `/guide/list-your-agent`, `/demo`, `/litepaper`, `/evidence`
+
+**Steps to reproduce** — on any of the four pages, list the accessible names
+of the `target="_blank"` links (or tab to them with a screen reader).
+
+**Expected** — every link that opens a new tab says so in its accessible
+name, as `/demo`'s Stellar Expert links already do ("… (opens in a new tab)").
+
+**Actual** — on 2026-10-03, in Chromium, WebKit and Firefox at desktop and
+phone widths: the shared site footer's new-tab links (ERC-8004, x402,
+Contracts, Docs, API, Status, Changelog, GitHub, LinkedIn and the three repo
+links) say nothing about the new tab. On `/evidence` and `/litepaper` the
+links say "(opens GitHub)" or "(opens Stellar Expert)", which names the
+destination but not the new tab; that wording is deliberate in the frontend
+(`lib/evidence/display.ts`), so whether it is enough is a product call.
+
+**Resolution path** — add "(opens in a new tab)" to the footer's links, and
+decide on the evidence and litepaper wording.
+
+**Verified by** — `tests/public-pages.spec.ts` "PP-01 every new-tab link on
+{page} says it opens a new tab" (expected failure, four pages). Playwright
+keeps no screenshot for an expected failure; the failure context is in the
+test-results folder of the 2026-10-03 run.
 
 ---
