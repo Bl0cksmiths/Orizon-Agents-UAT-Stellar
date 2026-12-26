@@ -80,7 +80,7 @@ describe.each(WORDS)("%s", (code, marked, sentence) => {
     expect(text).not.toContain(`These agents ${sentence}`);
   });
 
-  // DEFECT fe-selection-1: the condition leaves out plan-shaping notices, so
+  // DEFECT Orizon-Agents-FE-Stellar#151: the condition leaves out plan-shaping notices, so
   // the sentence is said of every agent in the list.
   it.fails.each([
     "provider_unavailable",

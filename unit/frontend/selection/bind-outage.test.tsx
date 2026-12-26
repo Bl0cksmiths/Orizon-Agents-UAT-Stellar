@@ -149,7 +149,7 @@ describe("a bind that meets the outage", () => {
     expect(pageText()).toContain("rate limited · retry in 5s");
   });
 
-  // DEFECT fe-selection-2: the label beside the button predates outages that
+  // DEFECT Orizon-Agents-FE-Stellar#152: the label beside the button predates outages that
   // carry a wait, and blames the operator's request rate for one.
   it.fails("does not call an outage's wait a rate limit", async () => {
     api.createBindChallenge.mockRejectedValue(down(5_000));
