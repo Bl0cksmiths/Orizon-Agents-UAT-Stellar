@@ -18,7 +18,7 @@ from app.services import admission, stellar_toml
 
 def _escapes(error: type[Exception]) -> pytest.MarkDecorator:
     return pytest.mark.xfail(
-        strict=True, raises=error, reason=f"be-admission-2: an unreadable reply escapes as {error.__name__}"
+        strict=True, raises=error, reason=f"Orizon-Agents-BE-Stellar#140: an unreadable reply escapes as {error.__name__}"
     )
 
 
@@ -70,7 +70,7 @@ def test_an_echo_that_is_not_our_dispatch_id_fails_the_envelope(agent, echo):
 
 
 @pytest.mark.xfail(
-    strict=True, reason="be-admission-3: a probe cut off before its toml check demotes as stellar_toml_lost"
+    strict=True, reason="Orizon-Agents-BE-Stellar#141: a probe cut off before its toml check demotes as stellar_toml_lost"
 )
 def test_a_probe_cut_off_by_the_total_deadline_is_one_strike_not_a_lost_toml(agent, monkeypatch):
     async def slow(_url, _owner):
