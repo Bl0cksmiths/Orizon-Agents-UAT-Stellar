@@ -112,7 +112,7 @@ def _agent() -> routes.AgentSelectionSummary:
 
 
 @pytest.mark.xfail(
-    strict=True, reason="be-selection-1: every cached plan read renews its 60 s, so a polled answer never expires"
+    strict=True, reason="Orizon-Agents-BE-Stellar#146: every cached plan read renews its 60 s, so a polled answer never expires"
 )
 def test_a_plan_answer_expires_a_minute_after_it_was_read(store: _Store, clock: Clock) -> None:
     _plan()

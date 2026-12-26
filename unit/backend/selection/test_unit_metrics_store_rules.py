@@ -112,7 +112,7 @@ def test_a_job_settled_in_the_same_ledger_as_an_upheld_dispute_is_not_after_it()
 
 @pytest.mark.xfail(
     strict=True,
-    reason="be-selection-3: the in-memory store returns same-instant outcomes oldest first; Postgres, newest first",
+    reason="Orizon-Agents-BE-Stellar#148: the in-memory store returns same-instant outcomes oldest first; Postgres, newest first",
 )
 def test_outcomes_ending_at_one_instant_read_newest_first() -> None:
     """Demotion judges the newest N counted outcomes; `ORDER BY at DESC, id DESC` settles a tie by insertion."""

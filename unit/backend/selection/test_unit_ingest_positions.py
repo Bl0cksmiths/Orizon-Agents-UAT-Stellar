@@ -177,7 +177,7 @@ def test_the_hourly_write_takes_every_contracts_held_rows(node: Node, monkeypatc
 
 
 @pytest.mark.xfail(
-    strict=True, reason="be-selection-2: a pass the full buffer refuses still sets lag_ledgers as if it was taken"
+    strict=True, reason="Orizon-Agents-BE-Stellar#147: a pass the full buffer refuses still sets lag_ledgers as if it was taken"
 )
 def test_a_cursor_that_waits_shows_its_lag(node: Node, monkeypatch: pytest.MonkeyPatch) -> None:
     """/readiness shows the read-through ledger and the lag; a cursor held back must not read as caught up."""
