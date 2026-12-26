@@ -117,7 +117,7 @@ describe("useOutageRetry", () => {
     expect(retry).toHaveBeenCalledTimes(1);
   });
 
-  // DEFECT fe-outage-1. "One retry per outage seen … there is never more than
+  // DEFECT Orizon-Agents-FE-Stellar#150. "One retry per outage seen … there is never more than
   // one read in the air on this hook's account".
   it.fails("does not ask again on a return to the tab while its retry is out", async () => {
     const retry = vi.fn();
@@ -177,7 +177,7 @@ describe("the receipt panel", () => {
     expect(fetchDisputes).toHaveBeenCalledTimes(2);
   });
 
-  // DEFECT fe-outage-1, as the reader meets it: the panel announces that it
+  // DEFECT Orizon-Agents-FE-Stellar#150, as the reader meets it: the panel announces that it
   // stopped after one retry, with that retry still unanswered.
   it.fails("does not spend its retries on a reader switching tabs", async () => {
     fetchDisputes.mockRejectedValueOnce(down());
