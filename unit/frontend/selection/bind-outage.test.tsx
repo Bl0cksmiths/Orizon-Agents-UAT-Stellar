@@ -88,7 +88,7 @@ describe("the current binding, during an outage", () => {
   });
 
   it("says when it stops asking, and a press starts it again", async () => {
-    api.getAgentBindingOrNull.mockRejectedValue(down());
+    api.getAgentBindingOrNull.mockImplementation(() => Promise.reject(down()));
     await open();
     for (let i = 0; i < OUTAGE_MAX_RETRIES + 3; i++) await advance(30_000);
     expect(lookups()).toHaveLength(1 + OUTAGE_MAX_RETRIES);
