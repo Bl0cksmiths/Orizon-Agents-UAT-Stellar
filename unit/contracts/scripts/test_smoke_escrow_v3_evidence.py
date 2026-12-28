@@ -142,7 +142,6 @@ def test_a_settle_whose_hold_cannot_be_read_back_still_prints_its_transaction(bo
     assert TX in result.stdout + result.stderr
 
 
-@pytest.mark.xfail(strict=True, reason="an unexpected return from a sent authorize loses its transaction hash")
 def test_an_authorize_with_an_unexpected_return_still_prints_its_transaction(box):
     """The money is in custody by then; the script's own rule is to print the line whatever came back."""
     box.scenario["invokes"][ESCROW]["authorize"] = signed("f" * 64)
