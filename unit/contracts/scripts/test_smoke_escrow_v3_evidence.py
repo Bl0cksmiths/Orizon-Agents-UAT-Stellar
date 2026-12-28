@@ -134,7 +134,6 @@ def test_show_names_each_later_hold_state(box, state, name):
     assert line(result)["state"] == name
 
 
-@pytest.mark.xfail(strict=True, reason="a failed read after a sent settle loses its transaction hash")
 def test_a_settle_whose_hold_cannot_be_read_back_still_prints_its_transaction(box):
     """The settle is on chain and can never be sent again, so its hash must not be lost."""
     del box.scenario["views"][ESCROW]["hold"]
